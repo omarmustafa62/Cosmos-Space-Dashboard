@@ -106,6 +106,20 @@ loadDateBtn.addEventListener("click", function () {
 
 getLatestApod()
 
+// MOBILE SIDEBAR
+let sidebar = document.getElementById("sidebar")
+let sidebarToggle = document.getElementById("sidebar-toggle")
+
+sidebarToggle.addEventListener("click", function () {
+    sidebar.classList.toggle("sidebar-open")
+})
+
+document.addEventListener("click", function (e) {
+    if (sidebar.classList.contains("sidebar-open") && !sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+        sidebar.classList.remove("sidebar-open")
+    }
+})
+
 // SECOND PAGE LAUNCH TRIPS
 let todayInSpace = document.getElementById("today-in-space")
 let launches = document.getElementById("launches")
@@ -124,6 +138,7 @@ asideBtns.forEach(btn => {
         planets.classList.add("hidden")
         let targetSection = document.getElementById(btn.dataset.section)
         targetSection.classList.remove("hidden")
+        sidebar.classList.remove("sidebar-open")
         btn.classList.remove("text-slate-300")
         btn.classList.add("bg-blue-500/10", "text-blue-400")
     })
